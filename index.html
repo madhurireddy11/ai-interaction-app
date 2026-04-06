@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Interaction App</title>
+</head>
+<body>
+
+    <h2>AI Interaction App 🤖</h2>
+
+    <input type="text" id="name" placeholder="Enter your name"><br><br>
+    <input type="text" id="notes" placeholder="Enter your feeling"><br><br>
+
+    <button onclick="sendData()">Send</button>
+
+    <h3 id="response"></h3>
+
+    <script>
+        async function sendData() {
+            const name = document.getElementById("name").value;
+            const notes = document.getElementById("notes").value;
+
+            const res = await fetch("http://127.0.0.1:8000/ai", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ name, notes })
+            });
+
+            const data = await res.json();
+            document.getElementById("response").innerText = data.response;
+        }
+    </script>
+
+</body>
+</html>
